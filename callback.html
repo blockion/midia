@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blockion Studio</title></head>
+<body style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px">
+<h2>Blockion Studio</h2>
+<p id="msg">Lendo o retorno...</p>
+<textarea id="code" rows="4" style="width:100%" readonly></textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('code').value)">Copiar</button>
+<script>
+const p = new URLSearchParams(location.search);
+const code = p.get('code'), err = p.get('error');
+document.getElementById('msg').textContent = code ? 'Autorizado. Copie o codigo abaixo e cole no terminal (vale por poucos minutos).' : ('Nao autorizado: ' + (err || 'sem codigo'));
+document.getElementById('code').value = code || '';
+</script>
+</body></html>
